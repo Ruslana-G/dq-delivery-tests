@@ -15,9 +15,11 @@
 
 ### 1.1 Business Goal
 
-*What is DQ_Delivery and what business problem does the data platform solve? Who uses the Operations Dashboard and what decisions does it support?*
+**RutaRápida** is a delivery company that has grown to cover five regions of Spain. Its data lives in separate systems, so getting a full picture of how the business is doing means collecting numbers from different places and combining them manually. That worked while the company was small, but with more orders and more regions it no longer gives managers the answers they need.
 
-[Your answer]
+**DQ_Delivery** solves this by collecting the raw data in one place and processing it step by step until it is ready for a dashboard. Instead of searching through several sources, the Operations Lead and the Finance Lead can open one screen and see how deliveries, revenue, and couriers are performing.
+
+For a courier company, each of these areas is directly connected to its results. Late deliveries mean the service promise to customers is broken, so the company needs to see where SLA issues are concentrated. Cancellations and refunds reduce the revenue the company actually keeps, so gross order value alone is not enough. And couriers are a limited resource: if they are not balanced across regions and demand peaks, some areas will struggle while others are underused. With DQ_Delivery, problems can be noticed early and decisions can be based on data.
 
 ### 1.2 Data Sources in Scope
 
@@ -31,17 +33,34 @@
 
 ### 1.3 Project Team & DQE Responsibilities
 
-*Who would realistically be on a team running this kind of pipeline (even if some roles are hypothetical for this training project)? What is the DQE specifically responsible for here — and what is explicitly NOT the DQE's job?*
+**Roles on the project**
+On a project like DQ_Delivery I would expect six core roles: Data Owner, Data Engineer, Analytics Engineer, DQE, and two business stakeholders — the Operations Lead and the Finance Lead. Each of them has a clear piece of work: defining what the data means, loading it, transforming it, checking it, and using it for decisions. Some roles from the wider data world are not needed here. There is no machine learning or forecasting, so there is no work for Data Scientists or MLOps engineers. The infrastructure is small, so a separate DevOps role is not necessary, and the Data Engineer covers it. KPI definitions are handled by the Data Owner rather than a separate Data Analyst. One role I would realistically add is a Data Steward: the company stores customer data in Spain, so GDPR and access control will matter even though the project documents do not mention it.
+**What the DQE is responsible for**
+The DQE's main job is to find data problems and describe them clearly enough for the right person to fix them. According to the RACI matrix, data quality issue flagging is the only activity where the DQE is both Responsible and Accountable, so detecting and documenting issues is fully their area. In practice this includes:
+> profiling the data to understand what it looks like and where it may be broken;
+> defining quarantine thresholds for records that should not reach the reports;
+> running reconciliation tests that compare numbers between the source, the pipeline layers, and the API;
+> executing the dashboard acceptance tests before the business signs off.
 
-[Your answer]
+When an issue is found, the DQE records which test failed and on which layer, then passes it on to the Analytics Engineer for transformation logic, to the Data Engineer for loading or infrastructure problems, or to the Data Owner if a business rule is unclear. The DQE is also Responsible for proposing fix priority and for running the acceptance sign-off, but the final decision in both cases belongs to someone else. On almost every other activity the DQE is Consulted, because data quality can break at any step of the pipeline.
+
+**What the DQE does NOT do**
+The DQE does not fix the problems they find. In the RACI matrix, production fix implementation is assigned to the Data Engineer and the Analytics Engineer, while the DQE is only Consulted. The DQE also does not decide business rules. If it is unclear, for example, whether cancelled orders should count in delivery volume, the Data Owner is Accountable for that decision. The DQE's role is to detect and report problems, not to change the data or its meaning.
 
 ### 1.4 Definition of "Done"
 
-*What does "this project's data quality work is done" mean? Be specific — not "all bugs fixed," but a real, testable definition for a DQE engagement.*
+**Definition of done**
 
-[Your answer]
+The data quality work is done when the Operations Lead and the Finance Lead can use the dashboard for real decisions without checking the numbers somewhere else.
+For this, the following should be true:
+> The pipeline runs without errors, all API endpoints work, and the dashboard shows data with the default date range. Quarantined records are not included in any KPI.
+> Every KPI on the dashboard is checked against a separate SQL query on the standardized tables. Order counts must match exactly. For rates and averages only small differences are allowed (for example, up to 0.5 pp for the on-time rate).
+> The numbers match the business sources. For Operations: the on-time rate matches the order status history within 2 pp, cancelled orders are not lost, and unassigned orders match a direct count. For Finance: total revenue is within 1% of the PMS export, the refund rate matches the finance workbook, and duplicate payments do not inflate revenue.
+> The same filters give the same results in different sections. For example, total orders in Delivery Performance and Resource Load are the same.
+> If something does not meet the criteria, it is documented as a known gap, so the business knows what they are accepting.
+> All three sections are signed off: DQE tests passed, the Analytics Engineer confirmed the logic, and the Operations Lead or Finance Lead approved.
 
----
+Done does not mean there are no defects. It means all remaining issues are within tolerance or documented, and the business agrees to use the data.
 
 ## 2. Acronyms & Definitions
 
