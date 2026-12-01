@@ -17,7 +17,7 @@
 
 **RutaRápida** is a delivery company that has grown to cover five regions of Spain. Its data lives in separate systems, so getting a full picture of how the business is doing means collecting numbers from different places and combining them manually. That worked while the company was small, but with more orders and more regions it no longer gives managers the answers they need.
 
-**DQ_Delivery** solves this by collecting the raw data in one place and processing it step by step until it is ready for a dashboard. Instead of searching through several sources, managers can open one screen and see how deliveries, revenue, and couriers are performing.
+**DQ_Delivery** solves this by collecting the raw data in one place and processing it step by step until it is ready for a dashboard. Instead of searching through several sources, the Operations Lead and the Finance Lead can open one screen and see how deliveries, revenue, and couriers are performing.
 
 For a courier company, each of these areas is directly connected to its results. Late deliveries mean the service promise to customers is broken, so the company needs to see where SLA issues are concentrated. Cancellations and refunds reduce the revenue the company actually keeps, so gross order value alone is not enough. And couriers are a limited resource: if they are not balanced across regions and demand peaks, some areas will struggle while others are underused. With DQ_Delivery, problems can be noticed early and decisions can be based on data.
 
