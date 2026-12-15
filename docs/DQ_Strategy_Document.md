@@ -23,13 +23,11 @@ For a courier company, each of these areas is directly connected to its results.
 
 ### 1.2 Data Sources in Scope
 
-*List the three source systems and what each one provides. One line per source is enough at this stage*
-
-| Source System | Format | Provides |
-|---|---|---|
-| CRM | | |
-| OMS | | |
-| PMS | | |
+| Source | System type | Format | What it provides |
+|--------|-------------|--------|------------------|
+| CRM (Customer Relationship Management) | Relational OLTP (PostgreSQL) | CSV | Customers (contacts, region, customer type, active flag) and their delivery addresses |
+| OMS (Order Management System) | Document-oriented REST API | JSON | Orders, order items, order status history, couriers, product catalog, product categories |
+| PMS (Payment Management System) | Relational financial ledger | Parquet | Payments linked to orders and refunds linked to payments |
 
 ### 1.3 Project Team & DQE Responsibilities
 
@@ -64,13 +62,14 @@ Done does not mean there are no defects. It means all remaining issues are withi
 
 ## 2. Acronyms & Definitions
 
-*Business and technical terms specific to this project. Add to this table as new terms appear in later modules — don't try to fill it all in now.*
 
-| Term | Definition |
-|---|---|
-| DQE | Data Quality Engineer |
-| STM | Source-to-Target Mapping |
-| | |
+| Term | Definition in DQ_Delivery |
+|------|---------------------------|
+| Revenue | Sum of amount of PMS payments with payment_status = 'completed', filtered by payment **created_at**. Refunds are not subtracted (they are shown separately as Refund Rate). A completed payment for a cancelled order **is counted** in Total Revenue, and the same amount is also shown separately as Cancelled Revenue Lost. Known risk: duplicate **payment_id** rows are counted twice unless deduplicated. |
+| On-Time Delivery | A delivered order where **actual_delivery_date <= promised_delivery_date** (both dates present). On-Time Rate is calculated only among delivered orders. |
+| Active Courier | A courier with **is_active = TRUE** who has at least one order in the selected period. Inactive couriers with assigned orders are not counted. |
+| Unassigned Order | An order with **courier_id = NULL**. This is a valid business state, not a data error, so these orders are not quarantined. |
+| Quarantined Record | A row with **_is_quarantined = TRUE** in a standardized table (with the reason in **_quarantine_reason**). It is kept for investigation but must not affect any dashboard KPI. |
 
 ---
 
